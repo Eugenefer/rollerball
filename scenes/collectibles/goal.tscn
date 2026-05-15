@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/collectibles/goal.gd" id="1_goal_script"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_goal"]
+inner_radius = 0.3
+outer_radius = 0.5
+rings = 32
+ring_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Material_goal"]
+albedo_color = Color(0.4, 0.62, 1.0, 1)
+metallic = 0.3
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.3, 0.5, 1.0, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxShape3D" id="BoxShape_goal"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[node name="Goal" type="Area3D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_goal_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("TorusMesh_goal")
+material_override = SubResource("Material_goal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_goal")

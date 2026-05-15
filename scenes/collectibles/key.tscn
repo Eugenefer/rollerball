@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/collectibles/key.gd" id="1_key_script"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_key"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Material_key"]
+albedo_color = Color(0.96, 0.83, 0.22, 1)
+metallic = 0.85
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.85, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape_key"]
+radius = 0.35
+
+[node name="Key" type="Area3D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_key_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_key")
+material_override = SubResource("Material_key")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape_key")

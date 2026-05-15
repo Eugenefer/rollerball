@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/tile.gd" id="1_tile_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tile"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_tile"]
+albedo_color = Color(0.42, 0.55, 0.72, 1)
+metallic = 0.1
+roughness = 0.8
+
+[node name="Tile" type="Node3D"]
+script = ExtResource("1_tile_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_tile")
+material_override = SubResource("Material_tile")
