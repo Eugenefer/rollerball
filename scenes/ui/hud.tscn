@@ -17,6 +17,17 @@ theme_override_constants/margin_top = 20
 [node name="VBox" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
+[node name="LivesLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "●●●"
+theme_override_colors/font_color = Color(0.98, 0.72, 0.18, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/VBox"]
+layout_mode = 2
+text = "Level: 1"
+theme_override_font_sizes/font_size = 22
+
 [node name="GemLabel" type="Label" parent="MarginContainer/VBox"]
 layout_mode = 2
 text = "Gems: 0"

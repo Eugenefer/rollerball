@@ -1,0 +1,46 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/generated_level.gd" id="1_gen_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/ball.tscn" id="2_ball"]
+[ext_resource type="PackedScene" path="res://scenes/world/tile.tscn" id="3_tile"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/gem.tscn" id="4_gem"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/key.tscn" id="5_key"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/goal.tscn" id="6_goal"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.39, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.65, 0.76, 0.86, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.75, 0.85, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1_gen_script")
+start_tile = Vector3i(0, 0, 0)
+start_up = Vector3i(0, 1, 0)
+start_forward = Vector3i(0, 0, -1)
+ball_scene = ExtResource("2_ball")
+tile_scene = ExtResource("3_tile")
+gem_scene = ExtResource("4_gem")
+key_scene = ExtResource("5_key")
+goal_scene = ExtResource("6_goal")
+fixed_seed = 0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 4)
+shadow_enabled = true
+
+[node name="Tiles" type="Node3D" parent="."]
+
+[node name="Collectibles" type="Node3D" parent="."]

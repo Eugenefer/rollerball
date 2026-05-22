@@ -1,10 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dqyjeni6gykt1"]
 
-[ext_resource type="PackedScene" path="res://scenes/world/level_01.tscn" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/world/generated_level.tscn" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=1857582861]
 
-[node name="Level" parent="." instance=ExtResource("1_level")]
+[node name="Level" parent="." unique_id=1863948378 instance=ExtResource("1_level")]
 
-[node name="HUD" parent="." instance=ExtResource("2_hud")]
+[node name="HUD" parent="." unique_id=154129193 instance=ExtResource("2_hud")]

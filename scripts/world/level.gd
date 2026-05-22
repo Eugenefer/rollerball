@@ -14,7 +14,7 @@ var _ball: Node = null
 
 func _ready() -> void:
 	_index_tiles()
-	GameState.reset()
+	GameState.reset_level_state()
 	_spawn_ball()
 
 
@@ -45,4 +45,4 @@ func _spawn_ball() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
+		GameState.restart_level()

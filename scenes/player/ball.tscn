@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/ball.gd" id="1_ball_script"]
 
@@ -6,10 +6,26 @@
 radius = 0.35
 height = 0.7
 
-[sub_resource type="StandardMaterial3D" id="Material_ball"]
-albedo_color = Color(0.98, 0.72, 0.18, 1)
-metallic = 0.4
-roughness = 0.35
+[sub_resource type="Shader" id="Shader_ball"]
+code = "shader_type spatial;
+
+uniform vec3 base_color : source_color = vec3(0.98, 0.72, 0.18);
+uniform vec3 accent_color : source_color = vec3(0.18, 0.22, 0.4);
+uniform float tile_count : hint_range(2.0, 32.0) = 6.0;
+uniform float metallic_amt : hint_range(0.0, 1.0) = 0.35;
+uniform float roughness_amt : hint_range(0.0, 1.0) = 0.45;
+
+void fragment() {
+	vec2 uv = UV * tile_count;
+	float checker = mod(floor(uv.x) + floor(uv.y), 2.0);
+	ALBEDO = mix(base_color, accent_color, checker);
+	METALLIC = metallic_amt;
+	ROUGHNESS = roughness_amt;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Material_ball"]
+shader = SubResource("Shader_ball")
 
 [sub_resource type="SphereShape3D" id="SphereShape_ball"]
 radius = 0.35
@@ -31,5 +47,6 @@ shape = SubResource("SphereShape_ball")
 [node name="CameraRig" type="Node3D" parent="."]
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
-transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 0, 5, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 3.2)
 current = true
+fov = 70.0
