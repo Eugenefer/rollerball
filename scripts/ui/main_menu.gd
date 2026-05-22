@@ -97,6 +97,7 @@ func _populate_skins() -> void:
 	var labels := {
 		"checker": "Default (Checker)",
 		"solid": "Crimson",
+		"beach_ball": "Beach Ball",
 	}
 	for id in Settings.AVAILABLE_SKINS:
 		var label: String = labels.get(id, id)

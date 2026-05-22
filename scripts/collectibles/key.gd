@@ -11,5 +11,6 @@ func _process(delta: float) -> void:
 
 
 func _on_area_entered(_area: Area3D) -> void:
+	SfxPlayer.play_collect_key()
 	GameState.pick_up_key()
 	queue_free()

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Eugenio\\\\Documents\\\\crazyball\\\\rollerball\" -Force | Select-Object Name, @{Name=\"Type\"; Expression={if \\($_.PSIsContainer\\) {\"DIR\"} else {\"FILE\"}}} | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Eugenio\\\\Desktop\\\\godot\" -Force | Select-Object Name, @{Name=\"Type\"; Expression={if \\($_.PSIsContainer\\) {\"DIR\"} else {\"FILE\"}}} | Format-Table -AutoSize)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(\"C:\\\\Users\\\\Eugenio\\\\Downloads\\\\Godot4.6\\\\Godot_v4.6.2-stable_win64_console.exe\" --headless --path . --quit-after 60)",
+      "mcp__godot__get_godot_version",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Eugenio\\\\Downloads\\\\Godot4.6\" -Force | Select-Object Name, @{Name=\"Type\"; Expression={if \\($_.PSIsContainer\\) {\"DIR\"} else {\"FILE\"}}})",
+      "Bash(bash \"C:/Users/Eugenio/.claude/statusline-command.sh\")",
+      "Bash(winget install *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Eugenio\\\\Documents\\\\crazyball\\\\rollerball\" -Recurse -Include \"*.png\",\"*.jpg\",\"*.wav\",\"*.ogg\",\"*.mp3\",\"*.tres\",\"*.tscn\",\"*.gd\")",
+      "Bash(Select-Object FullName)",
+      "Bash(Sort-Object FullName)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Eugenio\\\\Documents\\\\crazyball\\\\rollerball\" -Recurse | Where-Object { $_.Extension -in @\\(\".png\",\".jpg\",\".wav\",\".ogg\",\".mp3\"\\) } | Select-Object FullName, Length | Sort-Object FullName)",
+      "PowerShell(Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\(\"C:\\\\Users\\\\Eugenio\\\\Documents\\\\crazyball\\\\rollerball\\\\kula-godot-lab.zip\"\\); $zip.Entries | Select-Object FullName, Length | Sort-Object FullName; $zip.Dispose\\(\\))",
+      "Bash(Get-ChildItem -Path \"kula-godot-lab.zip\" -ErrorAction SilentlyContinue)",
+      "Bash(Format-List)",
+      "PowerShell(head *)",
+      "Bash(unzip -l \"kula-godot-lab.zip\")",
+      "Bash(unzip -l \"C:\\\\Users\\\\Eugenio\\\\Documents\\\\crazyball\\\\rollerball\\\\kula-godot-lab.zip\")",
+      "Bash(unzip -l \"C:\\\\Users\\\\Eugenio\\\\Documents\\\\crazyball\\\\rollerball\\\\kula-godot-lab \\(1\\).zip\")"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "godot"
+  ]
+}

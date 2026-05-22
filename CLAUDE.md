@@ -1,6 +1,6 @@
 # Rollerball — guida per Claude
 
-Progetto Godot 4.6 (Standard, no .NET). Path engine: `C:\Users\Anna\Downloads\Godot_v4.6.2-stable_win64.exe\Godot_v4.6.2-stable_win64.exe`.
+Progetto Godot 4.6 (Standard, no .NET). Path engine: `C:\Users\Eugenio\Downloads\Godot4.6\Godot_v4.6.2-stable_win64.exe`.
 
 ## Cosa è
 
@@ -92,11 +92,11 @@ Ball ha un `Area3D` "Trigger" su layer 2. Gem/Key/Goal sono `Area3D` su layer 4,
 - **Editor**: aprire `project.godot` in Godot 4.6, F5 (run main scene)
 - **Headless / CLI** (per smoke test):
   ```
-  & "C:\Users\Anna\Downloads\Godot_v4.6.2-stable_win64.exe\Godot_v4.6.2-stable_win64.exe" --path . scenes/main.tscn
+  & "C:\Users\Eugenio\Downloads\Godot4.6\Godot_v4.6.2-stable_win64.exe" --path . scenes/main.tscn
   ```
 - **Import-only (verifica errori di parsing senza UI)**:
   ```
-  & "C:\Users\Anna\Downloads\Godot_v4.6.2-stable_win64.exe\Godot_v4.6.2-stable_win64.exe" --headless --path . --quit-after 50
+  & "C:\Users\Eugenio\Downloads\Godot4.6\Godot_v4.6.2-stable_win64.exe" --headless --path . --quit-after 50
   ```
 
 ## MCP Godot

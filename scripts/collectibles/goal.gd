@@ -5,4 +5,5 @@ func _ready() -> void:
 
 
 func _on_area_entered(_area: Area3D) -> void:
-	GameState.try_complete_level()
+	if GameState.try_complete_level():
+		SfxPlayer.play_level_complete()

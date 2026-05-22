@@ -45,6 +45,7 @@ func setup(level: Node, start_tile_: Vector3i, start_up: Vector3i, start_forward
 
 
 func _ready() -> void:
+	add_to_group("ball")
 	_apply_skin()
 	_snap()
 
@@ -129,6 +130,7 @@ func _try_jump() -> void:
 
 
 func _do_flat(target: Vector3i, d: Vector3i) -> void:
+	SfxPlayer.play_roll()
 	_moving = true
 	current_tile = target
 	var target_pos := Vector3(target) + Vector3(up_dir) * BALL_OFFSET
@@ -142,6 +144,7 @@ func _do_flat(target: Vector3i, d: Vector3i) -> void:
 
 
 func _do_climb(d: Vector3i, wall_tile: Vector3i) -> void:
+	SfxPlayer.play_gravity_shift()
 	# Pivots around the inner edge; ball bottom goes from -up to d.
 	var new_up: Vector3i = -d
 	var new_forward: Vector3i = up_dir
@@ -153,6 +156,7 @@ func _do_climb(d: Vector3i, wall_tile: Vector3i) -> void:
 
 
 func _do_outer_wrap(d: Vector3i) -> void:
+	SfxPlayer.play_gravity_shift()
 	# Pivots around the outer edge of the current tile; bottom goes from -up to -d.
 	var new_up: Vector3i = d
 	var new_forward: Vector3i = -up_dir
@@ -201,6 +205,7 @@ func _do_flip(new_tile: Vector3i, new_up: Vector3i, new_forward: Vector3i, roll_
 
 
 func _do_jump(landing: Vector3i, d: Vector3i) -> void:
+	SfxPlayer.play_bounce()
 	_moving = true
 	var start_pos := global_position
 	current_tile = landing
@@ -225,6 +230,7 @@ func _on_jump_done() -> void:
 
 
 func _do_bounce(d: Vector3i, wall_k: int) -> void:
+	SfxPlayer.play_bounce()
 	# Forward arc until tangent to the wall (face del muro a wall_k - 0.5 dal centro
 	# tile, palla raggio 0.35 → centro palla a wall_k - 0.85 in avanti), poi recoil
 	# fino al tile di partenza (mezza tile o più, a seconda della distanza del muro).
@@ -281,6 +287,7 @@ func _do_jump_into_void(d: Vector3i) -> void:
 	)
 	_add_roll(tw, roll_axis, roll_total, total_dur)
 	tw.chain().tween_callback(func() -> void:
+		SfxPlayer.play_death()
 		GameState.player_died.emit("You fell")
 	)
 
@@ -307,6 +314,7 @@ func _do_turn(direction: int) -> void:
 func _do_fall() -> void:
 	if _dead:
 		return
+	SfxPlayer.play_death()
 	_dead = true
 	var fall_pos := global_position + Vector3(-up_dir) * 6.0
 	var tw := create_tween()

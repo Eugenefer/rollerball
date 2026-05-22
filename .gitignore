@@ -1,27 +1,8 @@
-# Godot 4 generated files
-.godot/
-.import/
-
-# Imported assets
-*.import
-
-# Builds
-export/
+node_modules/
 build/
-*.exe
-*.pck
-
-# Editor user data
-export_presets.cfg
-
-# OS junk
+dist/
+coverage/
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# IDE
-.vscode/
-.idea/
-
-# Claude local config (project-scoped MCP is fine, but local settings shouldn't be shared)
-.claude/settings.local.json
+*.log
+.env*
+!.env.example

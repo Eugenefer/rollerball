@@ -1,0 +1,6 @@
+{
+  "name": "Kula Godot Lab",
+  "description": "Lab per la creazione di asset, texture procedurali, audio di gioco e script GDScript di mobilità per un gioco stile Kula World in Godot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

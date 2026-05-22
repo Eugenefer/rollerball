@@ -8,7 +8,7 @@ const SAVE_PATH := "user://settings.cfg"
 signal volume_changed(bus_name: String, value: float)
 signal skin_changed(skin_id: String)
 
-const AVAILABLE_SKINS: Array[String] = ["checker", "solid"]
+const AVAILABLE_SKINS: Array[String] = ["checker", "solid", "beach_ball"]
 
 var master_vol: float = 1.0
 var music_vol: float = 0.8

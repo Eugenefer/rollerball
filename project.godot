@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 Settings="*res://scripts/globals/settings.gd"
 GameState="*res://scripts/globals/game_state.gd"
+SfxPlayer="*res://scripts/globals/sfx_player.gd"
 
 [input]
 
